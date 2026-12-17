@@ -1,16 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="태전테크민턴">
-  <defs>
-    <linearGradient id="fbg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#17555A"/>
-      <stop offset="100%" stop-color="#0B2E31"/>
-    </linearGradient>
-    <linearGradient id="fstar" x1="0" y1="0" x2="0.25" y2="1">
-      <stop offset="0%" stop-color="#F8E8B4"/>
-      <stop offset="45%" stop-color="#D9B45F"/>
-      <stop offset="100%" stop-color="#A67C2B"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#fbg)"/>
-  <path d="M32 10.5 38.4 25.3 54.5 26.8 42.3 37.7 46 53.4 32 45.2 18 53.4 21.7 37.7 9.5 26.8 25.6 25.3Z"
-        fill="url(#fstar)" stroke="#8C6A22" stroke-width="1.6" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="태전테크민턴"><defs><linearGradient id="fbg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0%" stop-color="#1A79F8"/><stop offset="100%" stop-color="#0B4FBF"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#fbg)"/><g transform="translate(14.86,11.59) scale(0.04082)"><g><path d="M 420.0 0.0 L 840.0 500.0 L 420.0 1000.0 L 0.0 500.0 Z" fill="none" stroke="#FFFFFF" stroke-width="105.0" stroke-linejoin="round"/><g transform="translate(164.1,650.0) scale(0.20353,-0.20353)" fill="#FFFFFF"><path d="M895 1181 665 0H370L600 1181H145L189 1409H1395L1351 1181Z"/><path d="M1206 0 1378 884Q1404 1014 1452 1206L1383 1055Q1304 881 1269 816L857 0H647L553 819Q522 1110 513 1206Q485 962 470 887L298 0H36L310 1409H705L793 621L818 345Q854 425 885.0 490.0Q916 555 1349 1409H1742L1468 0Z" transform="translate(808.8,0)"/></g></g></g></svg>

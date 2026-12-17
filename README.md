@@ -12,24 +12,27 @@
 index.html                 페이지 전체 (한 장)
 assets/css/styles.css      디자인·반응형
 assets/js/main.js          메뉴·스크롤·주소복사 등 (외부 라이브러리 없음)
-assets/logo/logo.svg       로고 (헤더·풋터 공용, 밝은 배경용 아님)
-assets/logo/logo-dark.svg  로고 (밝은 배경용 진한 버전)
+assets/logo/logo.svg       로고 (파란 배경용 · 흰 워드마크 + 골드 별 + 떨어지는 셔틀콕)
+assets/logo/logo-dark.svg  로고 (흰 배경용 · 네이비 워드마크)
+assets/logo/mark.svg       마름모 TM 엠블럼만 (파란 배경용) / mark-blue.svg (흰 배경용)
 assets/logo/favicon.svg    파비콘 원본 + favicon-32.png, apple-touch-icon.png
+tools/make_logo.py         로고 SVG 생성기 (엠블럼·워드마크·별·셔틀콕을 벡터로 다시 그림)
 assets/img/                사진 (hero, 체육관, 라켓 비교, 수업·대회)
 robots.txt, sitemap.xml    검색엔진 수집용
 ```
 
-## 로고 교체 방법
+## 로고
 
-로고 파일만 바꾸면 헤더·풋터에 한 번에 적용됩니다.
+로고는 공식 로고(마름모 **TM 엠블럼** + `TECHMINT★N` 워드마크)를 사진에서 그대로 잘라 쓰지 않고
+**벡터(SVG)로 다시 그렸습니다.** 창문 세로줄 같은 배경 요소는 들어가지 않습니다.
 
-1. 새 로고를 **SVG**로 받았다면 `assets/logo/logo.svg` 를 같은 이름으로 덮어씁니다.
-   (`index.html` 에 `<img src="assets/logo/logo.svg">` 두 곳: 헤더·풋터. 경로만 맞으면 됩니다.)
-2. 새 로고가 **PNG/JPG**라면 `assets/logo/logo.png` 로 저장한 뒤 `index.html` 에서
-   `assets/logo/logo.svg` 를 `assets/logo/logo.png` 로 바꿉니다. (아이콘은 `favicon.svg`·`apple-touch-icon.png` 교체)
+- 엠블럼: 마름모 외곽 + T·M 모노그램
+- 워드마크: `TECHMINT` + 별(O 자리) + `N`
+- 셔틀콕: 코르크가 아래, 깃털이 위를 향한 **떨어지는 모습**으로 배치 (요청 반영)
 
-> 현재 로고는 공식 `TECHMINTON` 워드마크(별이 O 자리)를 SVG로 다시 그린 임시본입니다.
-> 공식 원본 파일을 받으면 위 방법으로 교체해 주세요.
+로고를 바꾸려면 `assets/logo/logo.svg`(파란 배경용)·`logo-dark.svg`(흰 배경용)를 같은 이름으로 덮어쓰면
+헤더·풋터에 함께 적용됩니다. 파비콘은 `favicon.svg`·`apple-touch-icon.png`를 교체합니다.
+모양을 손보려면 `python3 tools/make_logo.py` 로 다시 생성할 수 있습니다.
 
 ## 내용 수정
 
