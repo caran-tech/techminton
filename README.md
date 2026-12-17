@@ -48,7 +48,15 @@ git add -A && git commit -m "홈페이지 수정" && git push
 
 `main` 브랜치에 푸시하면 GitHub Pages가 몇 분 안에 자동 반영합니다.
 
-## 검색 등록 (다음 단계로 남은 일)
+## 검색 노출 상태
+
+현재는 **검색에 노출되지 않도록 막아 둔 상태**입니다(지렌님 요청).
+- `index.html` 헤드: `<meta name="robots" content="noindex, nofollow">`
+- `robots.txt`: `User-agent: * / Disallow: /`
+
+공개로 전환할 때는 이 두 곳만 되돌리고 `sitemap.xml` 주소를 다시 안내하면 됩니다.
+
+## 검색 등록 (공개 전환 후 할 일)
 
 - 네이버 서치어드바이저(https://searchadvisor.naver.com) → 사이트 등록 → `robots.txt`·`sitemap.xml` 제출
 - Google Search Console(https://search.google.com/search-console) → URL 접두사 `https://caran-tech.github.io/techminton/` 등록
