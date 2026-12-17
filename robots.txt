@@ -11,4 +11,4 @@ Allow: /
 User-agent: Daum
 Allow: /
 
-Sitemap: https://caran-tech.github.io/taejeon-techminton/sitemap.xml
+Sitemap: https://caran-tech.github.io/techminton/sitemap.xml

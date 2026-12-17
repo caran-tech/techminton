@@ -3,8 +3,8 @@
 대구 북구 태전동 **태전테크민턴**의 공개 홈페이지입니다. 정적 사이트(HTML/CSS/JS)로, GitHub Pages에 그대로 배포됩니다.
 2단계 학부모 포털·관리자 화면은 이 저장소 위에 이어서 붙일 수 있도록 구성했습니다.
 
-- 라이브 주소: https://caran-tech.github.io/taejeon-techminton/
-- 저장소: caran-tech/taejeon-techminton
+- 라이브 주소: https://caran-tech.github.io/techminton/
+- 저장소: caran-tech/techminton
 
 ## 구성
 
@@ -51,5 +51,5 @@ git add -A && git commit -m "홈페이지 수정" && git push
 ## 검색 등록 (다음 단계로 남은 일)
 
 - 네이버 서치어드바이저(https://searchadvisor.naver.com) → 사이트 등록 → `robots.txt`·`sitemap.xml` 제출
-- Google Search Console(https://search.google.com/search-console) → URL 접두사 `https://caran-tech.github.io/taejeon-techminton/` 등록
+- Google Search Console(https://search.google.com/search-console) → URL 접두사 `https://caran-tech.github.io/techminton/` 등록
 - 네이버 플레이스·카카오맵에 홈페이지 주소 등록 (지도에서 바로 연결)
