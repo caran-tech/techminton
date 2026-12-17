@@ -44,20 +44,38 @@ with sync_playwright() as p:
         info = page.evaluate('''() => {
             const imgs = [...document.images].map(i => ({src: i.currentSrc || i.src, w: i.naturalWidth, h: i.naturalHeight, alt: i.alt}));
             const links = [...document.querySelectorAll('a[href]')].map(a => ({href: a.href, text: a.textContent.trim().slice(0,40)}));
+            const foot = document.querySelector('.hero__foot');
+            const cta = document.querySelector('.hero__cta');
+            const rect = el => { if(!el) return null; const r = el.getBoundingClientRect(); return {w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top + window.scrollY), bottom: Math.round(r.bottom + window.scrollY)}; };
             return {
                 title: document.title,
                 desc: document.querySelector('meta[name=description]')?.content || '',
+                robots: document.querySelector('meta[name=robots]')?.content || '',
                 h1: [...document.querySelectorAll('h1')].map(e=>e.textContent.trim()),
                 docHeight: document.body.scrollHeight,
                 docWidth: document.documentElement.scrollWidth,
                 viewportWidth: window.innerWidth,
+                viewportHeight: window.innerHeight,
                 horizontalOverflow: document.documentElement.scrollWidth - window.innerWidth,
+                heroFoot: rect(foot), heroCta: rect(cta),
+                videos: [...document.querySelectorAll('video')].map(v => ({
+                    src: (v.currentSrc || v.src).split('/').pop(), paused: v.paused, muted: v.muted,
+                    loop: v.loop, autoplay: v.autoplay, readyState: v.readyState,
+                    duration: Math.round(v.duration * 10) / 10, currentTime: Math.round(v.currentTime * 100) / 100,
+                    w: v.videoWidth, h: v.videoHeight, box: rect(v),
+                })),
                 imgTotal: imgs.length,
                 imgBroken: imgs.filter(i => !i.w || !i.h),
                 imgs, links,
                 sections: [...document.querySelectorAll('section[id], main span[id]')].map(s=>s.id),
             };
         }''')
+
+        # 자동 재생이 실제로 흘러가는지 1.4초 뒤 currentTime 으로 확인
+        before = page.evaluate("[...document.querySelectorAll('video')].map(v=>v.currentTime)")
+        page.wait_for_timeout(1400)
+        after = page.evaluate("[...document.querySelectorAll('video')].map(v=>v.currentTime)")
+        info['playback'] = [{'before': round(b, 2), 'after': round(a, 2), 'advanced': a > b} for b, a in zip(before, after)]
         report['views'][name] = info
         report['console'].extend([dict(c, view=name) for c in console])
 
@@ -69,4 +87,26 @@ with sync_playwright() as p:
         ctx.close()
     browser.close()
 
-print(json.dumps(report, ensure_ascii=False, indent=1)[:12000])
+with open(f'{out}/{label}-report.json', 'w', encoding='utf-8') as f:
+    json.dump(report, f, ensure_ascii=False, indent=1)
+
+summary = {
+    'url': url,
+    'pageerrors': report['errors'],
+    'consoleErrors': [c for c in report['console'] if c['type'] == 'error'],
+    'failedRequests': report['failed_requests'],
+}
+for name, v in report['views'].items():
+    summary[name] = {
+        'viewport': f"{v['viewportWidth']}x{v['viewportHeight']}",
+        'docWidth': v['docWidth'],
+        'horizontalOverflow': v['horizontalOverflow'],
+        'heroCtaBottom': (v['heroCta'] or {}).get('bottom'),
+        'heroFootBottom': (v['heroFoot'] or {}).get('bottom'),
+        'videos': [{k: vid[k] for k in ('src', 'paused', 'muted', 'loop', 'autoplay', 'readyState', 'duration', 'w', 'h')} for vid in v['videos']],
+        'videoBoxes': [vid['box'] for vid in v['videos']],
+        'playback': v.get('playback'),
+        'brokenImages': len(v['imgBroken']),
+        'images': v['imgTotal'],
+    }
+print(json.dumps(summary, ensure_ascii=False, indent=1))

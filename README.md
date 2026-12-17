@@ -17,7 +17,9 @@ assets/logo/logo-dark.svg  로고 (흰 배경용 · 네이비 워드마크)
 assets/logo/mark.svg       마름모 TM 엠블럼만 (파란 배경용) / mark-blue.svg (흰 배경용)
 assets/logo/favicon.svg    파비콘 원본 + favicon-32.png, apple-touch-icon.png
 tools/make_logo.py         로고 SVG 생성기 (엠블럼·워드마크·별·셔틀콕을 벡터로 다시 그림)
-assets/img/                사진 (hero, 체육관, 라켓 비교, 수업·대회)
+assets/img/                사진 (체육관, 라켓 비교, 수업·대회)
+assets/video/              첫 화면 비교 영상 (badminton.mp4 · techminton.mp4)
+tools/make_sample_videos.py 첫 화면 비교용 임시(샘플) 영상 생성기
 robots.txt, sitemap.xml    검색엔진 수집용
 ```
 
@@ -33,6 +35,18 @@ robots.txt, sitemap.xml    검색엔진 수집용
 로고를 바꾸려면 `assets/logo/logo.svg`(파란 배경용)·`logo-dark.svg`(흰 배경용)를 같은 이름으로 덮어쓰면
 헤더·풋터에 함께 적용됩니다. 파비콘은 `favicon.svg`·`apple-touch-icon.png`를 교체합니다.
 모양을 손보려면 `python3 tools/make_logo.py` 로 다시 생성할 수 있습니다.
+
+## 첫 화면 비교 영상
+
+첫 화면 가운데에 **일반 배드민턴(성인 경기 1포인트) vs 테크민턴(학생 1포인트)** 영상이 나란히(모바일은 위아래로)
+자동 반복 재생됩니다. 영상 위 라벨 배지와 소리 켜기/끄기 버튼은 `index.html` 의 `.cmp` 블록에 있습니다.
+
+- 지금은 배치 확인용 **샘플 영상**입니다. 실제 영상이 준비되면 아래 두 파일만 같은 이름으로 덮어쓰면 바로 적용됩니다.
+  - `assets/video/badminton.mp4` — 일반 배드민턴(성인) 1포인트
+  - `assets/video/techminton.mp4` — 테크민턴(학생) 1포인트
+- 권장: 16:9(1280×720), H.264 mp4, 6~10초, 2~3MB 이하, 소리는 없어도 됩니다(처음엔 음소거로 재생).
+- 샘플 영상은 `python3 tools/make_sample_videos.py` 로 다시 만들 수 있습니다(사진에 줌·패닝 + ‘샘플 영상’ 자막).
+- 실제 영상으로 바꾸면 첫 화면 아래 `※ 지금은 배치 확인용 샘플 영상입니다…` 문장은 지워 주세요.
 
 ## 내용 수정
 

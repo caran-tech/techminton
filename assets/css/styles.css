@@ -149,11 +149,13 @@ button{font:inherit; color:inherit}
   background:radial-gradient(circle, rgba(21,112,239,.16), rgba(21,112,239,0) 70%); pointer-events:none;
 }
 .hero__inner{
-  position:relative; display:grid; grid-template-columns:1.02fr .98fr; gap:clamp(28px,5vw,60px);
-  align-items:center;
+  position:relative; display:grid;
+  grid-template-columns:1.35fr .65fr;
+  column-gap:clamp(22px,4vw,52px); row-gap:clamp(16px,2.2vw,24px);
+  align-items:end;
 }
-.hero__copy{min-width:0}
 .hero__eyebrow{
+  grid-column:1; grid-row:1; justify-self:start;
   display:inline-flex; align-items:center; gap:9px;
   font-size:12.5px; font-weight:800; letter-spacing:.01em; color:var(--blue-700);
   background:#fff; border:1px solid var(--blue-100);
@@ -161,7 +163,8 @@ button{font:inherit; color:inherit}
 }
 .hero__eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--mint); box-shadow:0 0 0 4px rgba(18,184,134,.18)}
 .hero__title{
-  margin-top:20px; font-size:clamp(30px,4.3vw,56px); line-height:1.16; font-weight:800;
+  grid-column:1; grid-row:2;
+  margin-top:14px; font-size:clamp(30px,3.7vw,48px); line-height:1.16; font-weight:800;
   letter-spacing:-.038em; color:var(--ink); text-wrap:balance;
 }
 .hero__title .mark{position:relative; display:inline-block; color:var(--blue-700)}
@@ -170,27 +173,62 @@ button{font:inherit; color:inherit}
   background:linear-gradient(90deg, rgba(255,197,61,.85), rgba(255,197,61,.35));
   border-radius:4px; z-index:-1;
 }
-.hero__lead{margin-top:18px; max-width:560px; font-size:clamp(14.5px,1.5vw,17px); color:var(--text-2); line-height:1.78}
-.hero__cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:28px}
-.hero__chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:30px}
+.hero__lead{
+  grid-column:2; grid-row:1 / span 2; align-self:end;
+  max-width:420px; padding-bottom:6px;
+  font-size:clamp(14px,1.35vw,16px); color:var(--text-2); line-height:1.78;
+}
+.hero__lead strong{color:var(--ink); font-weight:800}
+
+/* 비교 영상 — 첫 화면의 주인공 */
+.cmp{
+  grid-column:1 / -1; grid-row:3;
+  display:grid; grid-template-columns:1fr 1fr; gap:clamp(10px,1.4vw,16px);
+}
+.cmp__item{min-width:0}
+.cmp__frame{
+  position:relative; border-radius:22px; overflow:hidden; background:#0B2A55;
+  box-shadow:0 24px 50px rgba(11,60,140,.20); border:1px solid rgba(11,42,85,.09);
+}
+.cmp__video{display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:#0B2A55}
+.cmp__badge{
+  position:absolute; left:12px; top:12px; z-index:2;
+  padding:8px 13px; border-radius:999px; line-height:1;
+  background:rgba(11,42,85,.78); color:#fff;
+  font-size:11.5px; font-weight:800; letter-spacing:-.01em;
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+}
+.cmp__badge--tech{background:rgba(15,158,116,.92)}
+.cmp__mute{
+  position:absolute; right:12px; top:12px; z-index:2;
+  width:36px; height:36px; border:0; border-radius:50%; cursor:pointer;
+  background:rgba(11,42,85,.66); color:#fff; display:grid; place-items:center;
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  transition:background .18s var(--ease), transform .18s var(--ease);
+}
+.cmp__mute:hover{background:rgba(11,42,85,.92); transform:scale(1.05)}
+.cmp__mute .ico{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.cmp__mute .ico--sound{display:none}
+.cmp__mute.is-on{background:var(--mint)}
+.cmp__mute.is-on .ico--muted{display:none}
+.cmp__mute.is-on .ico--sound{display:block}
+.cmp__note{grid-column:1 / -1; font-size:11.5px; color:var(--text-2); text-align:center; line-height:1.5}
+
+/* 첫 화면 하단 — CTA · 셔틀 안내 · 특징 칩 */
+.hero__foot{
+  grid-column:1 / -1; grid-row:4;
+  display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px;
+}
+.hero__cta{display:flex; flex-wrap:wrap; gap:10px}
+.hero__shuttle{display:flex; align-items:center; gap:10px; font-size:11.5px; line-height:1.5; color:var(--text-2)}
+.hero__shuttle strong{display:inline-block; font-size:13px; font-weight:800; color:var(--ink); letter-spacing:-.02em}
+.hero__shuttle-ico{width:36px; height:36px; border-radius:12px; background:var(--mint-50); display:grid; place-items:center; flex:0 0 auto}
+.hero__shuttle-ico svg{width:19px; height:19px; fill:none; stroke:var(--mint); stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.hero__chips{display:flex; flex-wrap:wrap; gap:8px; margin-left:auto}
 .hero__chips li{
   font-size:12.5px; font-weight:700; color:var(--blue-800);
   padding:8px 14px; border-radius:999px; background:#fff; border:1px solid var(--blue-100);
 }
-.hero__media{position:relative}
-.hero__media img{
-  width:100%; border-radius:28px; box-shadow:0 30px 60px rgba(11,60,140,.20);
-  aspect-ratio:4/3.3; object-fit:cover;
-}
-.hero__card{
-  position:absolute; left:-14px; bottom:-18px; background:#fff; border-radius:18px;
-  padding:14px 18px; box-shadow:var(--shadow-m); display:flex; align-items:center; gap:12px;
-  border:1px solid var(--line-2);
-}
-.hero__card strong{display:block; font-size:14px; font-weight:800; color:var(--ink); letter-spacing:-.02em}
-.hero__card span{font-size:11.5px; color:var(--text-2)}
-.hero__card .dot{width:38px; height:38px; border-radius:12px; background:var(--mint-50); display:grid; place-items:center; flex:0 0 auto}
-.hero__card .dot svg{width:20px; height:20px; fill:none; stroke:var(--mint); stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 
 /* ---------- Trust strip ---------- */
 .trust{background:var(--sky); border-top:1px solid var(--line-2); border-bottom:1px solid var(--line-2)}
@@ -486,10 +524,17 @@ button{font:inherit; color:inherit}
   .nav__link.is-active{background:rgba(255,255,255,.16); color:#fff}
   .nav__actions{border-left:0; padding-left:0; margin-top:16px; flex-wrap:wrap}
   .nav__actions .btn{flex:1; min-width:140px}
-  .hero__inner{grid-template-columns:1fr; gap:26px}
-  .hero__media{order:-1}
-  .hero__media img{aspect-ratio:16/11}
-  .hero__card{left:12px; bottom:-14px; padding:12px 15px}
+  /* 모바일: 제목 → 비교 영상 → CTA 순으로 첫 화면에 들어오게 */
+  .hero__inner{grid-template-columns:1fr; row-gap:16px; align-items:stretch}
+  .hero__eyebrow{grid-column:1; grid-row:auto}
+  .hero__title{grid-column:1; grid-row:auto; order:1}
+  .cmp{grid-column:1; grid-row:auto; order:2}
+  .hero__foot{grid-column:1; grid-row:auto; order:3; display:contents}
+  .hero__cta{order:3}
+  .hero__lead{grid-column:1; grid-row:auto; order:4; max-width:640px; padding-bottom:0}
+  .hero__chips{order:5; margin-left:0}
+  .hero__shuttle{order:6; margin-top:2px}
+  .cmp__note{text-align:left}
   .about{grid-template-columns:1fr}
   .about__media{margin-bottom:34px; max-width:460px}
   .difference{grid-template-columns:1fr}
@@ -510,18 +555,24 @@ button{font:inherit; color:inherit}
   .brand__name{font-size:10.5px; letter-spacing:.03em}
   .wrap{width:calc(100% - 32px)}
   .br-m{display:inline}
-  .hero{padding-top:calc(var(--header-h) + 22px); padding-bottom:44px}
-  .hero__title{font-size:clamp(26px,7.4vw,32px); line-height:1.26; letter-spacing:-.045em}
-  .hero__lead{font-size:14.5px; line-height:1.74}
-  .hero__cta{width:100%; margin-top:22px}
-  .hero__cta .btn{flex:1; min-width:0; padding:14px 14px; font-size:14px}
-  .hero__chips{margin-top:22px; gap:6px}
+  .hero{padding-top:calc(var(--header-h) + 16px); padding-bottom:40px}
+  .hero__inner{row-gap:14px}
+  .hero__eyebrow{font-size:11px; padding:7px 12px; gap:7px}
+  .hero__title{margin-top:10px; font-size:clamp(24px,6.8vw,29px); line-height:1.28; letter-spacing:-.04em}
+  .hero__lead{font-size:13.5px; line-height:1.7}
+  .hero__cta{width:100%; margin-top:2px; gap:8px}
+  .hero__cta .btn{flex:1; min-width:0; padding:13px 12px; font-size:13.5px}
+  .hero__chips{gap:6px}
   .hero__chips li{font-size:11.5px; padding:7px 11px}
-  .hero__media img{border-radius:20px; aspect-ratio:4/3}
-  .hero__card{left:10px; bottom:10px; padding:10px 13px; border-radius:14px}
-  .hero__card .dot{width:32px; height:32px; border-radius:10px}
-  .hero__card strong{font-size:12.5px}
-  .hero__card span{font-size:10.5px}
+  .cmp{gap:8px; grid-template-columns:1fr}
+  .cmp__frame{border-radius:16px}
+  .cmp__badge{left:8px; top:8px; font-size:10.5px; padding:6px 10px}
+  .cmp__mute{right:8px; top:8px; width:32px; height:32px}
+  .cmp__mute .ico{width:16px; height:16px}
+  .cmp__note{font-size:11px}
+  .hero__shuttle{font-size:11px}
+  .hero__shuttle strong{font-size:12.5px}
+  .hero__shuttle-ico{width:32px; height:32px; border-radius:10px}
   .trust__grid{grid-template-columns:1fr 1fr; gap:18px 12px; padding:22px 0}
   .features{grid-template-columns:1fr; gap:12px}
   .feature{padding:20px 18px; display:grid; grid-template-columns:46px 1fr; grid-template-rows:auto auto; column-gap:14px}
