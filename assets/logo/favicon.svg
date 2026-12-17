@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="태전테크민턴">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#17555A"/>
+      <stop offset="100%" stop-color="#0B2E31"/>
+    </linearGradient>
+    <linearGradient id="fstar" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0%" stop-color="#F8E8B4"/>
+      <stop offset="45%" stop-color="#D9B45F"/>
+      <stop offset="100%" stop-color="#A67C2B"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#fbg)"/>
+  <path d="M32 10.5 38.4 25.3 54.5 26.8 42.3 37.7 46 53.4 32 45.2 18 53.4 21.7 37.7 9.5 26.8 25.6 25.3Z"
+        fill="url(#fstar)" stroke="#8C6A22" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

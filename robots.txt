@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# 네이버·구글·다음 등 주요 검색엔진 허용
+User-agent: Yeti
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Daum
+Allow: /
+
+Sitemap: https://caran-tech.github.io/taejeon-techminton/sitemap.xml
