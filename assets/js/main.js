@@ -44,6 +44,35 @@
     });
   }
 
+  /* ---------- in-page anchors (헤더 높이 보정 + 이미지 로드 후 위치 재보정) ---------- */
+  function headerOffset() {
+    return (header ? header.offsetHeight : 64) + 10;
+  }
+  function alignTo(el, smooth) {
+    var top = el.getBoundingClientRect().top + window.scrollY - headerOffset();
+    window.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    var el = id ? document.getElementById(id) : null;
+    if (!el) return;
+    e.preventDefault();
+    closeMenu();
+    alignTo(el, true);
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+    // lazy 이미지·폰트 로드로 문서 높이가 늘어나면 위치를 한 번 더 맞춘다
+    var tries = 0;
+    var fix = setInterval(function () {
+      tries++;
+      var delta = el.getBoundingClientRect().top - headerOffset();
+      if (Math.abs(delta) > 8) window.scrollBy(0, delta);
+      if (tries >= 8) clearInterval(fix);
+    }, 220);
+    setTimeout(function () { clearInterval(fix); }, 2400);
+  });
+
   /* ---------- active nav link ---------- */
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav__link'));
   var sections = links
