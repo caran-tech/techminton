@@ -77,12 +77,57 @@ def build(name, img_a, img_b, title, subtitle, pan='right'):
     print('created', os.path.join('assets', 'video', name))
 
 
+def build_growth():
+    """성장 변화 영상 자리용 샘플: 입문 → 기본기 → 랠리 → 현재 경기 4단계."""
+    shot, xfade, n = 2.4, 0.6, 4              # 샷당 2.4초, 0.6초 크로스페이드 → 총 7.8초
+    stages = [
+        ('class-11.jpg', '01', '처음 라켓 잡은 날', '1.04+0.0006*on', 'iw/2-(iw/zoom/2)', 'ih/2-(ih/zoom/2)'),
+        ('class-8.jpg',  '02', '조금 지난 뒤',       '1.10+0.0004*on', 'iw/2-(iw/zoom/2)+on*0.18', 'ih/2-(ih/zoom/2)'),
+        ('class-9.jpg',  '03', '더 지난 뒤',         '1.08+0.0006*on', 'iw/2-(iw/zoom/2)-on*0.12', 'ih/2-(ih/zoom/2)'),
+        ('class-2.jpg',  '04', '현재 실력',          '1.14-0.0006*on', 'iw/2-(iw/zoom/2)', 'ih/2-(ih/zoom/2)'),
+    ]
+
+    cmd = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y']
+    for img, *_ in stages:
+        cmd += ['-loop', '1', '-framerate', str(FPS), '-t', str(shot), '-i', os.path.join(IMG, img)]
+
+    graph = []
+    for i, (img, num, label, zoom, x, y) in enumerate(stages):
+        fade = f'if(lt(t,0.25),t/0.25,if(gt(t,{shot - 0.35}),max(0,({shot}-t)/0.35),1))'
+        graph.append(
+            f'[{i}:v]scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,'
+            f'crop={W * 2}:{H * 2},'
+            f"zoompan=z='{zoom}':x='{x}':y='{y}':d=1:s={W}x{H}:fps={FPS},setsar=1,"
+            f"drawbox=x=0:y=ih-104:w=iw:h=104:color=black@0.42:t=fill,"
+            f"{caption(num + '  ' + label, 44, 'h-80', color='white', alpha=fade)}[v{i}]"
+        )
+    graph.append(f'[v0][v1]xfade=transition=fade:duration={xfade}:offset={shot - xfade}[x1]')
+    graph.append(f'[x1][v2]xfade=transition=fade:duration={xfade}:offset={(shot - xfade) * 2}[x2]')
+    graph.append(f'[x2][v3]xfade=transition=fade:duration={xfade}:offset={(shot - xfade) * 3}[x3]')
+    total = shot * n - xfade * (n - 1)
+    graph.append(
+        f"[x3]drawtext=fontfile={FONT}:text='샘플 자리 · 실제 성장 영상으로 교체 예정':"
+        f'fontcolor=white@0.82:fontsize=22:x=w-text_w-36:y=h-58,'
+        f'fade=t=in:st=0:d=0.3,fade=t=out:st={total - 0.4}:d=0.4,'
+        f'scale=in_range=full:out_range=tv,format=yuv420p[v]'
+    )
+    cmd += [
+        '-filter_complex', ';'.join(graph), '-map', '[v]',
+        '-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
+        '-crf', '30', '-preset', 'slow', '-movflags', '+faststart', '-an',
+        os.path.join(OUT, 'growth.mp4'),
+    ]
+    subprocess.run(cmd, check=True)
+    print('created', os.path.join('assets', 'video', 'growth.mp4'))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     build('badminton.mp4', 'class-2.jpg', 'class-3.jpg',
           '일반 배드민턴', '성인 경기 1포인트', pan='right')
     build('techminton.mp4', 'class-7.jpg', 'class-10.jpg',
           '테크민턴', '학생 1포인트', pan='in')
+    build_growth()
 
 
 if __name__ == '__main__':

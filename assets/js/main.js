@@ -154,13 +154,13 @@
     } catch (e) { return false; }
   }
 
-  /* ---------- 첫 화면 비교 영상: 소리 켜기/끄기 ---------- */
-  var cmpVideos = Array.prototype.slice.call(document.querySelectorAll('.cmp__video'));
+  /* ---------- 영상(첫 화면 비교 · 성장 변화): 소리 켜기/끄기 ---------- */
+  var pageVideos = Array.prototype.slice.call(document.querySelectorAll('.cmp__video, .growth__video'));
   var muteBtns = Array.prototype.slice.call(document.querySelectorAll('[data-video-mute]'));
 
   function syncMuteUI() {
     muteBtns.forEach(function (btn) {
-      var frame = btn.closest('.cmp__frame');
+      var frame = btn.closest('.cmp__frame, .growth__frame');
       var v = frame ? frame.querySelector('video') : null;
       if (!v) return;
       var sound = !v.muted;
@@ -173,11 +173,11 @@
 
   muteBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var frame = btn.closest('.cmp__frame');
+      var frame = btn.closest('.cmp__frame, .growth__frame');
       var v = frame ? frame.querySelector('video') : null;
       if (!v) return;
       var wantSound = v.muted;            // 꺼져 있으면 소리를 켠다
-      cmpVideos.forEach(function (other) { other.muted = true; });  // 한 번에 하나만 소리
+      pageVideos.forEach(function (other) { other.muted = true; });  // 한 번에 하나만 소리
       v.muted = !wantSound;
       if (wantSound) {
         v.volume = 1;
@@ -190,7 +190,7 @@
 
   // 자동 재생이 막힌 환경에서는 사용자가 화면을 만질 때 한 번 더 시도한다
   function kickPlay() {
-    cmpVideos.forEach(function (v) {
+    pageVideos.forEach(function (v) {
       if (v.paused) { var pl = v.play(); if (pl && pl.catch) pl.catch(function () {}); }
     });
   }

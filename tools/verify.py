@@ -75,7 +75,7 @@ with sync_playwright() as p:
         before = page.evaluate("[...document.querySelectorAll('video')].map(v=>v.currentTime)")
         page.wait_for_timeout(1400)
         after = page.evaluate("[...document.querySelectorAll('video')].map(v=>v.currentTime)")
-        info['playback'] = [{'before': round(b, 2), 'after': round(a, 2), 'advanced': a > b} for b, a in zip(before, after)]
+        info['playback'] = [{'before': round(b, 2), 'after': round(a, 2), 'advanced': a > b or (a < b and b > 3)} for b, a in zip(before, after)]
         report['views'][name] = info
         report['console'].extend([dict(c, view=name) for c in console])
 
@@ -83,6 +83,13 @@ with sync_playwright() as p:
         page.evaluate('window.scrollTo(0,0)')
         page.wait_for_timeout(300)
         page.screenshot(path=f'{out}/{label}-{name}-full.png', full_page=True)
+
+        growth = page.query_selector('#growth')
+        if growth:
+            page.add_style_tag(content='.site-header,.skip-link,.quickbar{display:none !important}')
+            growth.scroll_into_view_if_needed()
+            page.wait_for_timeout(900)
+            growth.screenshot(path=f'{out}/{label}-growth-{name}.png')
 
         ctx.close()
     browser.close()
