@@ -53,10 +53,10 @@ robots.txt, sitemap.xml    검색엔진 수집용
 첫 화면(히어로 + 특징 요약 띠) 바로 아래 `#growth` 섹션에 학생 실력 성장 변화 영상 자리가 있습니다.
 설명 섹션보다 먼저 결과를 보여 주는 위치입니다.
 
-- 지금은 배치 확인용 **샘플 영상**(`assets/video/growth.mp4`)입니다. 수업 사진 4장으로 `01 처음 라켓 잡은 날 → 02 조금 지난 뒤 → 03 더 지난 뒤 → 04 현재 실력` 흐름을 만든 7.8초·16:9·무음 mp4입니다.
+- 지금은 배치 확인용 **샘플 영상**(`assets/video/growth.mp4`)입니다. 수업 사진 4장으로 성장 흐름을 만든 7.8초·16:9·무음 mp4입니다(샘플 영상 자체에 단계 자막이 들어가 있음).
+- 섹션 구성은 eyebrow(`실력 변화`) + 제목 + 영상만 둡니다(단계 설명 칩·영상 좌상단 배지·리드 문구 없음).
 - 실제 편집 영상이 준비되면 `assets/video/growth.mp4` 만 같은 이름으로 덮어쓰면 바로 적용됩니다.
   그다음 `index.html` 의 `<figcaption class="growth__sample">샘플 자리 · 실제 성장 영상으로 교체 예정</figcaption>` 줄(과 위 주석)을 지우면 됩니다.
-- 4단계 칩 문구는 `index.html` 의 `.growth__steps` 에서 직접 수정합니다.
 - 샘플 영상은 `python3 tools/make_sample_videos.py` 의 `build_growth()` 로 다시 만들 수 있습니다.
 
 ## 내용 수정
