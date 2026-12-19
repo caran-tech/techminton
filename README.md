@@ -18,7 +18,7 @@ assets/logo/logo-dark.svg  로고 (흰 배경용 · 네이비 워드마크)
 assets/logo/mark.svg       마름모 TM 엠블럼만 (파란 배경용) / mark-blue.svg (흰 배경용)
 assets/logo/favicon.svg    파비콘 원본 + favicon-32.png, apple-touch-icon.png
 tools/make_logo.py         로고 SVG 생성기 (엠블럼·워드마크·별·셔틀콕을 벡터로 다시 그림)
-tools/verify.py            Playwright 렌더링 점검 (데스크톱 1280 · 모바일 390 · 무료 체험 ON/OFF)
+tools/verify.py            Playwright 렌더링 점검 (데스크톱 1280 · 모바일 390 · 360 · 무료 체험 ON/OFF · 비교표 모바일 좌우 2칸 검사)
 tools/deploy.sh            저장소 푸시 + Pages 상태 확인
 assets/img/                사진 (체육관, 라켓 비교, 수업·대회)
 assets/video/              첫 화면 비교 영상 (badminton.mp4 · techminton.mp4) + 성장 변화 영상 자리 (growth.mp4)
@@ -34,7 +34,7 @@ robots.txt, sitemap.xml    검색엔진 수집용
 2. **`#growth` 실력 변화** — 제목과 성장 변화 영상만 (설명 칩 없음)
 3. **`#field` 수업·성과·현장** — 리그·급수대회·수업 사진 6장 (사진 중심 그리드)
 4. **`#about` 체육관 소개** — 관장 프로필 사진 + 짧은 인사 + "왜 스텝부터" 차이 카드 + 특징 4카드 + 체육관 사진 4장 + 지도자 이력(접기)
-5. **`#techminton` 테크민턴이란?** — 라켓 비교 사진 + 핵심 3가지 + 비교표
+5. **`#techminton` 테크민턴이란?** — 라켓 비교 사진 + 핵심 3가지 + 비교표(데스크톱은 3열 표 `구분 | 테크민턴 | 일반 배드민턴`, 640px 이하는 가로 스크롤 없이 항목 제목 아래 좌우 2칸 `테크민턴 | 일반 배드민턴` 비교 카드)
 6. **`#curriculum` 수업·커리큘럼** — 50분 3단계 카드 + 주요 교육 내용 + 훈련 포인트(접기) + 수업 사진 3장
 7. **`#schedule` 시간표·셔틀** — 1·2·3부 시간 카드(1부 17:30 · 2부 19:00 · 3부 20:30, 전 타임 셔틀) + 셔틀·수강료 안내
 8. **`#location` 오시는 길·문의** — 주소·전화·주차·블로그·시간 + 지도 카드 + 상담 신청 밴드(`.cta-band`)
@@ -105,7 +105,8 @@ git add -A && git commit -m "홈페이지 수정" && git push
 python3 tools/verify.py https://caran-tech.github.io/techminton/ shots live
 ```
 
-- 데스크톱 1280×800 · 모바일 390×844 스크린샷(`shots/<label>-*.png`), 콘솔·요청 오류, 가로 넘침, noindex 확인
+- 데스크톱 1280×800 · 모바일 390×844 · 360×780 스크린샷(`shots/<label>-*.png`), 콘솔/요청 오류, 가로 넘침, noindex 확인
+- `#techminton` 비교표: 데스크톱 3열 표 유지 / 모바일은 좌우 2칸 나란히 배치·내부 가로 넘침 0인지 자동 점검(`compare` 항목)
 - 무료 체험 ON/OFF 스위치(`window.TM.setFreeTrial(false)` → OFF 스크린샷)
 - 영상 자동 재생·이미지 로드·주소/전화/시간표 문구 확인
 

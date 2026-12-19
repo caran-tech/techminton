@@ -18,6 +18,7 @@ label = sys.argv[3] if len(sys.argv) > 3 else 'run'
 viewports = {
     'desktop': {'width': 1280, 'height': 800},
     'mobile': {'width': 390, 'height': 844},
+    'mobile-sm': {'width': 360, 'height': 780},
 }
 
 report = {'url': url, 'errors': [], 'console': [], 'failed_requests': [], 'views': {}}
@@ -46,7 +47,36 @@ INFO_JS = r'''() => {
     }
   });
   const sections = [...document.querySelectorAll('main section[id]')].map(s => s.id);
+  const compare = (() => {
+    const box = document.querySelector('.compare');
+    if (!box) return null;
+    const table = box.querySelector('table');
+    const thead = box.querySelector('thead');
+    const rows = [...box.querySelectorAll('tbody tr')];
+    const rowHeads = [...box.querySelectorAll('tbody th[scope=row]')];
+    const cells = [...box.querySelectorAll('tbody td')];
+    const labels = [...box.querySelectorAll('.compare__col')];
+    const br = box.getBoundingClientRect();
+    const firstCells = rows[0] ? [...rows[0].children].map(c => rect(c)) : [];
+    return {
+      box: rect(box), boxScrollW: box.scrollWidth, boxClientW: box.clientWidth,
+      boxOverflowX: box.scrollWidth - box.clientWidth,
+      table: rect(table), tableScrollW: table.scrollWidth, tableClientW: table.clientWidth,
+      theadDisplay: thead ? getComputedStyle(thead).display : null,
+      rowDisplay: rows[0] ? getComputedStyle(rows[0]).display : null,
+      gridCols: rows[0] ? getComputedStyle(rows[0]).gridTemplateColumns : null,
+      rows: rows.length,
+      rowHeads: rowHeads.map(e => ({text: e.textContent.trim(), ...rect(e)})),
+      firstRowCells: firstCells,
+      twoColsSideBySide: firstCells.length >= 3 ? (Math.abs(firstCells[1].top - firstCells[2].top) < 2 && firstCells[2].l > firstCells[1].l) : null,
+      labelTexts: labels.map(e => ({text: e.textContent, display: getComputedStyle(e).display})),
+      cellTextOverflow: cells.filter(c => c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1).length,
+      cellsOutside: cells.filter(c => { const r = c.getBoundingClientRect(); return r.right > br.right + 1 || r.left < br.left - 1; }).length,
+      bodyOverflow: document.body.scrollWidth - window.innerWidth,
+    };
+  })();
   return {
+    compare,
     title: document.title,
     robots: document.querySelector('meta[name=robots]') ? document.querySelector('meta[name=robots]').content : '',
     h1: [...document.querySelectorAll('h1')].map(e => e.textContent.replace(/\s+/g,' ').trim()),
@@ -205,6 +235,7 @@ for name, v in report['views'].items():
         'playback': v['playback'],
         'brokenImages': len(v['imgBroken']),
         'images': v['imgTotal'],
+        'compare': v.get('compare'),
         'mustHave': {
             'address': '칠곡중앙대로 200' in bt,
             'phone': '053-312-7747' in bt,
