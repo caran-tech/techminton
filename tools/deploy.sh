@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-REPO="${1:-caran-tech/taejeon-techminton}"
+REPO="${1:-caran-tech/techminton}"
 BRANCH="main"
 
 if git remote get-url origin >/dev/null 2>&1; then

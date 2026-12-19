@@ -11,30 +11,53 @@
 ```
 index.html                 페이지 전체 (한 장)
 assets/css/styles.css      디자인·반응형
-assets/js/main.js          메뉴·스크롤·주소복사 등 (외부 라이브러리 없음)
+assets/js/config.js        설정값 (무료 체험 버튼 ON/OFF 스위치)
+assets/js/main.js          메뉴·스크롤·영상 소리·주소복사 등 (외부 라이브러리 없음)
 assets/logo/logo.svg       로고 (파란 배경용 · 흰 워드마크 + 골드 별 + 떨어지는 셔틀콕)
 assets/logo/logo-dark.svg  로고 (흰 배경용 · 네이비 워드마크)
 assets/logo/mark.svg       마름모 TM 엠블럼만 (파란 배경용) / mark-blue.svg (흰 배경용)
 assets/logo/favicon.svg    파비콘 원본 + favicon-32.png, apple-touch-icon.png
 tools/make_logo.py         로고 SVG 생성기 (엠블럼·워드마크·별·셔틀콕을 벡터로 다시 그림)
+tools/verify.py            Playwright 렌더링 점검 (데스크톱 1280 · 모바일 390 · 무료 체험 ON/OFF)
+tools/deploy.sh            저장소 푸시 + Pages 상태 확인
 assets/img/                사진 (체육관, 라켓 비교, 수업·대회)
 assets/video/              첫 화면 비교 영상 (badminton.mp4 · techminton.mp4) + 성장 변화 영상 자리 (growth.mp4)
-tools/make_sample_videos.py 첫 화면 비교용 임시(샘플) 영상 생성기
+tools/make_sample_videos.py 샘플 영상 생성기 (비교 2개 · 성장 1개)
 robots.txt, sitemap.xml    검색엔진 수집용
 ```
 
-## 로고
+## 페이지 흐름 (2026-12-19 개편 · 잼코딩 전략 + 필하모니 스타일)
 
-로고는 공식 로고(마름모 **TM 엠블럼** + `TECHMINT★N` 워드마크)를 사진에서 그대로 잘라 쓰지 않고
-**벡터(SVG)로 다시 그렸습니다.** 창문 세로줄 같은 배경 요소는 들어가지 않습니다.
+**결과를 먼저 보여 주고(잼코딩), 사진과 짧은 문구로 한눈에(필하모니)** 읽히도록 정리했습니다.
 
-- 엠블럼: 마름모 외곽 + T·M 모노그램
-- 워드마크: `TECHMINT` + 별(O 자리) + `N`
-- 셔틀콕: 코르크가 아래, 깃털이 위를 향한 **떨어지는 모습**으로 배치 (요청 반영)
+1. **첫 화면(Hero)** — 결과 문장 `태전테크민턴은 실력으로 보여줍니다` + 일반 배드민턴·테크민턴 1포인트 비교 영상 2개 + 핵심 성과 요약 스트립(`5~10분` · `14년` · `1·2·3부` · `전 타임 셔틀`) + 신청 버튼
+2. **`#growth` 실력 변화** — 제목과 성장 변화 영상만 (설명 칩 없음)
+3. **`#field` 수업·성과·현장** — 리그·급수대회·수업 사진 6장 (사진 중심 그리드)
+4. **`#about` 체육관 소개** — 관장 프로필 사진 + 짧은 인사 + "왜 스텝부터" 차이 카드 + 특징 4카드 + 체육관 사진 4장 + 지도자 이력(접기)
+5. **`#techminton` 테크민턴이란?** — 라켓 비교 사진 + 핵심 3가지 + 비교표
+6. **`#curriculum` 수업·커리큘럼** — 50분 3단계 카드 + 주요 교육 내용 + 훈련 포인트(접기) + 수업 사진 3장
+7. **`#schedule` 시간표·셔틀** — 1·2·3부 시간 카드(1부 17:30 · 2부 19:00 · 3부 20:30, 전 타임 셔틀) + 셔틀·수강료 안내
+8. **`#location` 오시는 길·문의** — 주소·전화·주차·블로그·시간 + 지도 카드 + 상담 신청 밴드(`.cta-band`)
 
-로고를 바꾸려면 `assets/logo/logo.svg`(파란 배경용)·`logo-dark.svg`(흰 배경용)를 같은 이름으로 덮어쓰면
-헤더·풋터에 함께 적용됩니다. 파비콘은 `favicon.svg`·`apple-touch-icon.png`를 교체합니다.
-모양을 손보려면 `python3 tools/make_logo.py` 로 다시 생성할 수 있습니다.
+모바일 하단 고정 바(`.quickbar`)와 헤더, 상담 신청 밴드, 첫 화면에 모두 **입관 상담 신청 · 무료 체험 신청** 버튼이 있습니다. 두 버튼 모두 `tel:053-312-7747` 전화 연결입니다.
+
+## 무료 체험 버튼 ON / OFF 스위치
+
+`assets/js/config.js` 의 값 **하나**만 바꾸면 됩니다.
+
+```js
+window.TECHMINTON_CONFIG = {
+  FREE_TRIAL_ENABLED: true   // true = 표시, false = 숨김(입관 상담 버튼만)
+};
+```
+
+- 무료 체험 버튼 요소에는 모두 `data-free-trial` 속성이 붙어 있고, `<html data-free-trial="on|off">` 값에 따라 CSS가 보임/숨김을 처리합니다.
+- 꺼도 레이아웃이 어색하지 않게: 모바일 하단 바·상담 밴드는 입관 상담 버튼이 전체 폭으로 채워지고, 첫 화면 버튼은 넓어지며, 헤더에는 입관 상담 버튼만 남습니다.
+- **런타임 전환(2단계 Firebase 관리자 스위치 연동용)**:
+  - `window.TM.setFreeTrial(false)` / `window.TM.setFreeTrial(true)` 를 호출하면 즉시 반영됩니다.
+  - 현재 상태는 `window.TM.getFreeTrial()` 로 확인합니다.
+  - 관리자 화면에서 Firebase 설정 문서(예: `config/site`의 `freeTrialEnabled`)를 읽어 위 함수를 호출하면 됩니다.
+- 확인 방법: `python3 tools/verify.py <URL> shots <label>` — ON 상태 스크린샷과 `window.TM.setFreeTrial(false)` OFF 상태(`*-off-*.png`)를 함께 검증합니다.
 
 ## 첫 화면 비교 영상
 
@@ -46,11 +69,11 @@ robots.txt, sitemap.xml    검색엔진 수집용
   - `assets/video/techminton.mp4` — 테크민턴(학생) 1포인트
 - 권장: 16:9(1280×720), H.264 mp4, 6~10초, 2~3MB 이하, 소리는 없어도 됩니다(처음엔 음소거로 재생).
 - 샘플 영상은 `python3 tools/make_sample_videos.py` 로 다시 만들 수 있습니다(사진에 줌·패닝 + ‘샘플 영상’ 자막).
-- 실제 영상으로 바꾸면 첫 화면 아래 `※ 지금은 배치 확인용 샘플 영상입니다…` 문장은 지워 주세요.
+- 실제 영상으로 바꾸면 첫 화면 아래 `※ 지금은 배치 확인용 샘플 영상입니다…` 문장(`.cmp__note`)은 지워 주세요.
 
 ## 성장 변화 영상
 
-첫 화면(히어로 + 특징 요약 띠) 바로 아래 `#growth` 섹션에 학생 실력 성장 변화 영상 자리가 있습니다.
+첫 화면(히어로) 바로 아래 `#growth` 섹션에 학생 실력 성장 변화 영상 자리가 있습니다.
 설명 섹션보다 먼저 결과를 보여 주는 위치입니다.
 
 - 지금은 배치 확인용 **샘플 영상**(`assets/video/growth.mp4`)입니다. 수업 사진 4장으로 성장 흐름을 만든 7.8초·16:9·무음 mp4입니다(샘플 영상 자체에 단계 자막이 들어가 있음).
@@ -64,6 +87,8 @@ robots.txt, sitemap.xml    검색엔진 수집용
 - 문구·시간표·연락처: `index.html` 에서 해당 문장을 직접 수정합니다.
 - 사진: `assets/img/` 에 같은 파일명으로 넣으면 그대로 반영됩니다.
 - 수강료는 공개하지 않는 원칙이라 금액을 넣지 않았습니다.
+- 원생 이름·연락처 등 개인정보는 싣지 않습니다.
+- 무료 체험 버튼 표시: `assets/js/config.js` 의 `FREE_TRIAL_ENABLED`.
 
 ## 배포
 
@@ -72,6 +97,17 @@ git add -A && git commit -m "홈페이지 수정" && git push
 ```
 
 `main` 브랜치에 푸시하면 GitHub Pages가 몇 분 안에 자동 반영합니다.
+(푸시 후 `gh api /repos/caran-tech/techminton/pages --jq .status` 로 `built` 확인)
+
+## 검증
+
+```bash
+python3 tools/verify.py https://caran-tech.github.io/techminton/ shots live
+```
+
+- 데스크톱 1280×800 · 모바일 390×844 스크린샷(`shots/<label>-*.png`), 콘솔·요청 오류, 가로 넘침, noindex 확인
+- 무료 체험 ON/OFF 스위치(`window.TM.setFreeTrial(false)` → OFF 스크린샷)
+- 영상 자동 재생·이미지 로드·주소/전화/시간표 문구 확인
 
 ## 검색 노출 상태
 
